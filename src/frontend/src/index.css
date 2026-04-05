@@ -1,0 +1,374 @@
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    /* Light mode tokens */
+    --background: 0.97 0 0;
+    --foreground: 0.12 0 0;
+    --card: 1 0 0;
+    --card-foreground: 0.12 0 0;
+    --popover: 1 0 0;
+    --popover-foreground: 0.12 0 0;
+    --primary: 0.65 0.18 45;
+    --primary-foreground: 1 0 0;
+    --secondary: 0.94 0 0;
+    --secondary-foreground: 0.12 0 0;
+    --muted: 0.94 0 0;
+    --muted-foreground: 0.48 0 0;
+    --accent: 0.94 0 0;
+    --accent-foreground: 0.12 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 1 0 0;
+    --border: 0.88 0 0;
+    --input: 0.88 0 0;
+    --ring: 0.65 0.18 45;
+    --chart-1: 0.65 0.18 45;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.97 0 0;
+    --sidebar-foreground: 0.12 0 0;
+    --sidebar-primary: 0.65 0.18 45;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.94 0 0;
+    --sidebar-accent-foreground: 0.12 0 0;
+    --sidebar-border: 0.88 0 0;
+    --sidebar-ring: 0.65 0.18 45;
+    /* Gym-specific tokens */
+    --gym-orange: 0.65 0.18 45;
+    --gym-orange-hover: 0.58 0.2 40;
+    --gym-dark: 0.13 0.005 260;
+    --gym-dark-card: 0.17 0.008 260;
+    --gym-dark-border: 0.25 0.01 260;
+    --gym-light: 0.97 0 0;
+    --gym-light-gray: 0.94 0.003 260;
+    --gym-muted: 0.45 0.01 260;
+  }
+
+  .dark {
+    --background: 0.13 0.005 260;
+    --foreground: 0.97 0 0;
+    --card: 0.17 0.008 260;
+    --card-foreground: 0.97 0 0;
+    --popover: 0.2 0.01 260;
+    --popover-foreground: 0.97 0 0;
+    --primary: 0.65 0.18 45;
+    --primary-foreground: 1 0 0;
+    --secondary: 0.2 0.01 260;
+    --secondary-foreground: 0.97 0 0;
+    --muted: 0.22 0.008 260;
+    --muted-foreground: 0.6 0.01 260;
+    --accent: 0.65 0.18 45;
+    --accent-foreground: 1 0 0;
+    --destructive: 0.704 0.191 22.216;
+    --destructive-foreground: 0.12 0 0;
+    --border: 0.25 0.01 260;
+    --input: 0.25 0.01 260;
+    --ring: 0.65 0.18 45;
+    --chart-1: 0.65 0.18 45;
+    --chart-2: 0.696 0.17 162.48;
+    --chart-3: 0.769 0.188 70.08;
+    --chart-4: 0.627 0.265 303.9;
+    --chart-5: 0.645 0.246 16.439;
+    --sidebar: 0.17 0.008 260;
+    --sidebar-foreground: 0.97 0 0;
+    --sidebar-primary: 0.65 0.18 45;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.22 0.008 260;
+    --sidebar-accent-foreground: 0.97 0 0;
+    --sidebar-border: 0.25 0.01 260;
+    --sidebar-ring: 0.65 0.18 45;
+    --gym-orange: 0.65 0.18 45;
+    --gym-orange-hover: 0.58 0.2 40;
+    --gym-dark: 0.13 0.005 260;
+    --gym-dark-card: 0.17 0.008 260;
+    --gym-dark-border: 0.25 0.01 260;
+    --gym-light: 0.97 0 0;
+    --gym-light-gray: 0.94 0.003 260;
+    --gym-muted: 0.45 0.01 260;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+    letter-spacing: 0.03em;
+  }
+}
+
+/* Exercise animations */
+@keyframes pushup {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+@keyframes squat {
+  0%,
+  100% {
+    transform: scaleY(1) translateY(0);
+  }
+  50% {
+    transform: scaleY(0.8) translateY(6px);
+  }
+}
+
+@keyframes jumpingjack {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.15, 0.9);
+  }
+}
+
+@keyframes lunge-leg {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(20deg);
+  }
+}
+
+@keyframes plank-pulse {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(2px);
+  }
+}
+
+@keyframes curl-arm {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-50deg);
+  }
+}
+
+@keyframes deadlift-body {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(40deg);
+  }
+}
+
+@keyframes mountain-leg-front {
+  0%,
+  100% {
+    transform: rotate(-30deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes mountain-leg-back {
+  0%,
+  100% {
+    transform: rotate(10deg);
+  }
+  50% {
+    transform: rotate(-30deg);
+  }
+}
+
+@keyframes high-knee-left {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(40deg);
+  }
+}
+
+@keyframes high-knee-right {
+  0%,
+  50% {
+    transform: rotate(40deg);
+  }
+  25%,
+  75% {
+    transform: rotate(-10deg);
+  }
+  100% {
+    transform: rotate(40deg);
+  }
+}
+
+@keyframes tricep-dip {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+@keyframes shoulder-press {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-25deg);
+  }
+}
+
+@keyframes burpee {
+  0%,
+  20% {
+    transform: scaleY(1) translateY(0);
+  }
+  40% {
+    transform: scaleY(0.5) translateY(15px);
+  }
+  60% {
+    transform: scaleY(0.4) translateY(18px);
+  }
+  80% {
+    transform: scaleY(0.7) translateY(8px);
+  }
+  100% {
+    transform: scaleY(1) translateY(0);
+  }
+}
+
+@keyframes jj-arms {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(65deg);
+  }
+}
+
+@keyframes jj-legs {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(20deg);
+  }
+}
+
+@keyframes float-particle {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.6;
+  }
+  33% {
+    transform: translateY(-20px) rotate(120deg);
+    opacity: 1;
+  }
+  66% {
+    transform: translateY(-10px) rotate(240deg);
+    opacity: 0.8;
+  }
+}
+
+@keyframes scroll-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-scroll-in {
+  animation: scroll-fade-in 0.6s ease-out forwards;
+}
+
+.opacity-0-initial {
+  opacity: 0;
+}
+
+.exercise-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.exercise-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(243, 106, 31, 0.2);
+}
+
+.gym-btn-orange {
+  background-color: oklch(0.65 0.18 45);
+  color: white;
+  font-family: "Oswald", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.gym-btn-orange:hover {
+  background-color: oklch(0.58 0.2 40);
+  transform: translateY(-1px);
+}
+
+.gym-btn-outline {
+  background-color: transparent;
+  border: 2px solid white;
+  color: white;
+  font-family: "Oswald", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.gym-btn-outline:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.section-title {
+  @apply font-heading font-bold uppercase text-center;
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  letter-spacing: 0.06em;
+}
+
+.hero-text-glow {
+  text-shadow: 0 2px 24px rgba(243, 106, 31, 0.4);
+}
